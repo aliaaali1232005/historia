@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HISTORIA | المنصة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/structure.css">
+</head>
+
+<body>
+
+  <!-- شاشة تسجيل الدخول -->
+  <div id="welcome-screen" style="position: fixed; inset: 0; background: var(--navy); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px;">
+    <div style="width: 80px; height: 80px; background: rgba(196,154,85,0.1); border-radius: 20px; display: flex; justify-content: center; align-items: center; margin-bottom: 20px;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18" /><path d="M6 18V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14" /><path d="M14 22v-4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v4" /><path d="M8 10h.01" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M16 14h.01" /></svg>
+    </div>
+    <h1 style="color: var(--gold); font-size: 32px; margin-bottom: 10px;">أهلاً بك في HISTORIA</h1>
+    <p style="color: #CDD3D7; font-size: 16px; margin-bottom: 30px;">منصة التدريب واختبارات التاريخ</p>
+    
+    <div style="background: #fff; padding: 30px; border-radius: 16px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+      <h3 style="color: var(--navy); margin-bottom: 15px;">ما هو اسمك؟</h3>
+      <input type="text" id="login-name-input" placeholder="اكتب اسمك هنا..." style="width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 10px; font-family: var(--font); font-size: 16px; margin-bottom: 15px; outline: none; text-align: center;">
+      <button onclick="saveStudentName()" style="width: 100%; padding: 14px; background: var(--gold); color: var(--navy); border: none; border-radius: 10px; font-family: var(--font); font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s;">ابدأ رحلة التعلم 🚀</button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C49A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 22h18" /><path d="M6 18V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14" /><path d="M14 22v-4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v4" /><path d="M8 10h.01" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M16 14h.01" />
+        </svg>
+        <h1>HISTORIA</h1>
+      </div>
+      <div class="sidebar-nav">
+        <a class="nav-item active" onclick="switchTab('view-dashboard', this)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg>
+          لوحة الطالب
+        </a>
+        <a class="nav-item" onclick="switchTab('view-qbank', this)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></svg>
+          بنك الأسئلة
+        </a>
+        <a class="nav-item" onclick="switchTab('view-exams', this)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" x2="8" y1="13" y2="13" /><line x1="16" x2="8" y1="17" y2="17" /><polyline points="10 9 9 9 8 9" /></svg>
+          الامتحانات
+        </a>
+
+        <div style="font-size: 11px; color: #7B858B; margin: 15px 16px 5px; font-weight: bold;">التقدم</div>
+        <a class="nav-item" onclick="switchTab('view-history', this)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10" /><line x1="18" y1="20" x2="18" y2="4" /><line x1="6" y1="20" x2="6" y2="16" /></svg>
+          سجل الاختبارات
+        </a>
+        <a class="nav-item" onclick="switchTab('view-mistakes', this)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+          دفتر الأخطاء
+        </a>
+        <a class="nav-item" onclick="switchTab('view-favorites', this)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+          الأسئلة المفضلة
+        </a>
+        <a class="nav-item" onclick="switchTab('view-analytics', this)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
+          تحليل الأداء
+        </a>
+
+        <div style="font-size: 11px; color: #7B858B; margin: 15px 16px 5px; font-weight: bold;">الحساب</div>
+        <a class="nav-item" onclick="switchTab('view-profile', this)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+          الملف الشخصي
+        </a>
+      </div>
+    </aside>
+
+    <!-- المحتوى -->
+    <main class="main-content">
+      <header class="topbar">
+        <h2 id="page-title">لوحة الطالب</h2>
+        <div class="user-profile">
+          <div class="avatar">أ</div>
+          <div><strong>أحمد محمد</strong></div>
+        </div>
+      </header>
+
+      <!-- 1. لوحة التحكم -->
+      <div id="view-dashboard">
+        <div class="hero-banner">
+          <div>
+            <h2 id="dashboard-welcome-text">مرحباً بك 👋</h2>
+            <p>استمر في التعلم والتطبيق. كل اختبار تقوم به يقرّبك من هدفك!</p>
+          </div>
+        </div>
+
+        <div class="grid-stats">
+          <div class="card stat-card">
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+            </div>
+            <div class="stat-info">
+              <h3>الأسئلة المحلولة</h3>
+              <p id="dashboard-completed-lessons">0 / 0</p>
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon" style="color: var(--success); background: rgba(60,152,117,0.1);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+            </div>
+            <div class="stat-info">
+              <h3>الاختبارات المكتملة</h3>
+              <p id="dashboard-exams-done">0</p>
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon" style="color: var(--terracotta); background: rgba(155,107,85,0.1);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg>
+            </div>
+            <div class="stat-info">
+              <h3>متوسط الدرجات</h3>
+              <p id="dashboard-avg-score">0%</p>
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon" style="color: var(--error); background: rgba(216,109,99,0.1);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>
+            </div>
+            <div class="stat-info">
+              <h3>سلسلة الأيام</h3>
+              <p>7 أيام</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-extra-grid">
+          <div class="dashboard-extra-card">
+            <h3>📊 أحدث الاختبارات</h3>
+            <div id="dashboard-recent-exams"></div>
+            <button class="dashboard-extra-card__btn" onclick="switchTab('view-history', this)">عرض السجل الكامل</button>
+          </div>
+          <div class="dashboard-extra-card">
+            <h3>⚠️ دفتر الأخطاء</h3>
+            <div class="dashboard-extra-card__item">
+              <span>أسئلة تحتاج مراجعة</span>
+              <strong id="dashboard-mistakes-count">0 سؤال</strong>
+            </div>
+            <button class="dashboard-extra-card__btn" onclick="switchTab('view-mistakes', this)">فتح الدفتر</button>
+          </div>
+        </div>
+
+        <div class="content-grid" style="margin-top: 24px; grid-template-columns: 1fr 1fr;">
+          
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <div>
+                  <h3 style="font-size: 16px; font-weight: 700;">متابعة التعلم</h3>
+                  <p style="font-size: 13px; color: var(--muted);">أكمل من حيث توقفت</p>
+                </div>
+                <button class="btn btn--ghost" style="padding: 6px 12px; font-size: 12px;" onclick="switchTab('view-exams', this)">عرض الكل</button>
+              </div>
+              <div style="display: flex; gap: 16px; align-items: center; background: var(--surface-2); padding: 16px; border-radius: 8px;">
+                <div style="width: 80px; height: 80px; background: #dcdcdc; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: #888; font-weight: bold; overflow: hidden;">
+                  <img src="assets/images/ancient-egypt.jpg" alt="مصر القديمة" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.innerText='Egypt';">
+                </div>
+                <div style="flex: 1;">
+                  <span class="badge badge--terracotta" style="margin-bottom: 4px;">الوحدة النشطة</span>
+                  <h4 id="dashboard-continue-title" style="font-size: 15px; margin-bottom: 4px;">...</h4>
+                  <div class="progress">
+                    <div class="progress__bar" id="dashboard-continue-progress" style="width: 0%;"></div>
+                  </div>
+                  <span id="dashboard-continue-percent" style="font-size: 11px; color: var(--muted); margin-top: 4px; display: block;">0% مكتمل</span>
+                </div>
+                <button class="btn btn--primary" onclick="switchTab('view-exams', this)">اختبار جديد</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <div>
+                  <h3 style="font-size: 16px; font-weight: 700;">أداؤك عبر الوقت</h3>
+                  <p style="font-size: 13px; color: var(--muted);">تطور مستواك خلال الأسابيع الماضية</p>
+                </div>
+              </div>
+              <div style="height: 200px; width: 100%; position: relative;">
+                <canvas id="performanceChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- كارت مهام اليوم (للعرض فقط) -->
+          <div class="card" style="display: flex; flex-direction: column;">
+            <div class="tasks-header" style="margin-bottom: 12px;">
+              <h3 style="font-size: 16px; font-weight: 700;">📋 مهام اليوم</h3>
+              <span class="tasks-counter" id="dashboard-tasks-counter">0 / 0</span>
+            </div>
+            <div class="tasks-progress-bar"><div class="tasks-progress-bar__fill" id="dashboard-tasks-progress-fill" style="width: 0%;"></div></div>
+            
+            <div class="profile-tasks-list" id="dashboard-tasks-list" style="max-height: 200px; overflow-y: auto; flex: 1;">
+              <!-- سيتم عرض المهام هنا للقراءة فقط -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. بنك الأسئلة -->
+      <div id="view-qbank" style="display: none;">
+        <div class="page-intro" style="margin-bottom: 24px;">
+          <h3 class="section-title" style="border:none; padding:0; margin-bottom:4px;">بنك الأسئلة</h3>
+          <p style="color: var(--muted); font-size: 14px;">اختار الوحدة ونوع السؤال ومستوى الصعوبة وابدأ التدريب.</p>
+        </div>
+
+        <div class="qbank-filters card" style="padding: 16px; display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; align-items: center;">
+          <div class="qbank-filters__search" style="flex: 1; min-width: 200px; position: relative;">
+             <input type="search" id="qbank-search" placeholder="🔍 ابحث عن سؤال أو مفهوم..." style="width: 100%; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-family: var(--font);">
+          </div>
+          <select id="qbank-filter-unit" style="padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-family: var(--font); color: var(--navy);">
+            <option value="all">كل الوحدات</option>
+          </select>
+          <select id="qbank-filter-type" style="padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-family: var(--font); color: var(--navy);">
+            <option value="all">كل الأنواع</option>
+            <option value="mcq">اختيار من متعدد</option>
+            <option value="truefalse">صح أو خطأ</option>
+            <option value="complete">إكمال</option>
+          </select>
+          <select id="qbank-filter-difficulty" style="padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-family: var(--font); color: var(--navy);">
+            <option value="all">كل المستويات</option>
+            <option value="easy">سهل</option>
+            <option value="medium">متوسط</option>
+            <option value="hard">صعب</option>
+          </select>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 0 4px;">
+          <span id="qbank-filter-count" style="font-size: 13px; font-weight: bold; color: var(--navy);">0 سؤال</span>
+          <span style="font-size: 12px; color: var(--muted);">أسئلة تدريبية.</span>
+        </div>
+
+        <div id="qbank-grid" class="qbank-grid"></div>
+      </div>
+
+      <!-- 3. إعداد الامتحان -->
+      <div id="view-exams" style="display: none;">
+        <div style="margin-bottom: 24px; text-align: center;">
+          <p style="font-size: 11px; font-weight: bold; color: var(--gold); letter-spacing: 1px; margin-bottom: 4px;">HISTORIA · EXAM</p>
+          <h2 style="color: var(--navy); font-size: 28px; margin-bottom: 8px;">جهّز اختبارك</h2>
+          <p style="color: var(--muted); font-size: 14px;">خصص الاختبار بما يناسب وقتك ومستوى استعدادك.</p>
+        </div>
+
+        <div class="card" style="max-width: 900px; margin: 0 auto; padding: 40px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px;">
+            <div>
+              <label style="display: block; font-size: 14px; font-weight: bold; color: var(--navy); margin-bottom: 8px;">الوحدة الدراسية</label>
+              <select id="setup-unit" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #f9f9f9; font-family: var(--font); color: var(--navy); outline: none;">
+                <option value="all">كل الوحدات</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; font-size: 14px; font-weight: bold; color: var(--navy); margin-bottom: 8px;">مستوى الصعوبة</label>
+              <select id="setup-difficulty" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #f9f9f9; font-family: var(--font); color: var(--navy); outline: none;">
+                <option value="all">مختلط</option>
+                <option value="easy">سهل</option>
+                <option value="medium">متوسط</option>
+                <option value="hard">صعب</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 24px;">
+            <label style="display: block; font-size: 14px; font-weight: bold; color: var(--navy); margin-bottom: 8px;">عدد الأسئلة</label>
+            <div style="display: flex; gap: 10px;" id="setup-count-options">
+              <button class="exam-setup-choice active" data-count="5" onclick="selectSetupCount(this, 5)">5</button>
+              <button class="exam-setup-choice" data-count="10" onclick="selectSetupCount(this, 10)">10</button>
+              <button class="exam-setup-choice" data-count="15" onclick="selectSetupCount(this, 15)">15</button>
+              <button class="exam-setup-choice" data-count="20" onclick="selectSetupCount(this, 20)">20</button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 30px;">
+            <div>
+              <label style="display: block; font-size: 14px; font-weight: bold; color: var(--navy); margin-bottom: 8px;">أنواع الأسئلة</label>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; color: var(--muted);" id="setup-types">
+                <label><input type="checkbox" value="mcq" checked class="setup-type-checkbox"> اختيار من متعدد</label>
+                <label><input type="checkbox" value="truefalse" checked class="setup-type-checkbox"> صح أو خطأ</label>
+                <label><input type="checkbox" value="complete" checked class="setup-type-checkbox"> إكمال</label>
+              </div>
+            </div>
+            <div>
+              <label style="display: block; font-size: 14px; font-weight: bold; color: var(--navy); margin-bottom: 8px;">مدة الاختبار</label>
+              <select id="setup-duration" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #f9f9f9; font-family: var(--font); color: var(--navy); outline: none; margin-bottom: 16px;">
+                <option value="10">10 دقائق</option>
+                <option value="20" selected>20 دقيقة</option>
+                <option value="30">30 دقيقة</option>
+                <option value="45">45 دقيقة</option>
+              </select>
+
+              <label style="display: block; font-size: 14px; font-weight: bold; color: var(--navy); margin-bottom: 8px;">إظهار الإجابات</label>
+              <select id="setup-show-answers" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #f9f9f9; font-family: var(--font); color: var(--navy); outline: none;">
+                <option value="after">بعد التسليم</option>
+                <option value="never">عدم الإظهار</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn--gold" style="width: 100%; padding: 16px; font-size: 18px; border-radius: 12px;" onclick="generateCustomExam()">إنشاء الاختبار وابدأ ←</button>
+        </div>
+      </div>
+
+      <!-- 4. شاشة الاختبار -->
+      <div id="view-exam-running" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <div>
+            <p style="font-size: 11px; font-weight: bold; color: var(--gold); letter-spacing: 1px; margin-bottom: 4px;">HISTORIA · EXAM</p>
+            <h2 style="color: var(--navy); font-size: 26px; margin: 0;">اختبار التاريخ</h2>
+          </div>
+          <div style="background: #fff4e7; border: 1px solid #f6e4ca; padding: 10px 20px; border-radius: 12px; text-align: center;">
+            <span style="display: block; font-size: 11px; color: #9d773c; margin-bottom: 4px;">الوقت المتبقي</span>
+            <strong id="exam-timer" style="font-size: 24px; font-weight: 800; color: #a36e22;">00:00</strong>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 280px; gap: 20px; align-items: start;">
+          <div class="card" style="padding: 30px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <span id="exam-current-q-display" style="font-size: 13px; color: var(--muted);">السؤال 1 من 5</span>
+              <span id="exam-question-type-badge" class="badge badge--olive">اختيار من متعدد</span>
+            </div>
+            <div class="progress" style="margin-bottom: 30px; height: 6px;">
+              <div class="progress__bar" id="exam-progress" style="width: 0%;"></div>
+            </div>
+            <h3 id="exam-q-text" style="font-size: 20px; margin-bottom: 24px; line-height: 1.6; color: var(--navy); font-weight: 700;"></h3>
+            <div id="exam-options" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px;"></div>
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 20px;">
+              <button class="btn btn--ghost" onclick="prevExamQuestion()" style="border: 1px solid var(--border); background: transparent;">→ السابق</button>
+              <button class="btn btn--gold" onclick="nextExamQuestion()">التالي ←</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 20px;">
+            <h4 style="color: var(--navy); font-size: 16px; margin-bottom: 16px; text-align: center;">التنقل بين الأسئلة</h4>
+            <div id="exam-navigator" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px;"></div>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; color: var(--muted); margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 20px;">
+              <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--success);"></span> تمت الإجابة</div>
+              <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--navy);"></span> الحالي</div>
+              <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--gold);"></span> للمراجعة</div>
+            </div>
+            <button class="btn btn--ghost" onclick="toggleExamFlag()" style="width: 100%; margin-bottom: 12px; background: #fff8e9; color: #a27a35; border: 1px solid #f4e8ca;">⚑ وضع علامة للمراجعة</button>
+            <button class="btn" onclick="confirmSubmitExam()" style="width: 100%; background: #b95f5f; color: white; border: none;">تسليم الاختبار</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. سجل الاختبارات -->
+      <div id="view-history" style="display: none;" class="card" style="padding: 30px;">
+        <h3 class="section-title">سجل الاختبارات</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-bottom: 24px;">كل اختباراتك السابقة ونتائجها</p>
+        <div id="history-list"></div>
+      </div>
+
+      <!-- 6. دفتر الأخطاء -->
+      <div id="view-mistakes" style="display: none;" class="card" style="padding: 30px;">
+        <h3 class="section-title">دفتر الأخطاء</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-bottom: 24px;">كل سؤال أخطأت فيه، مع الإجابة الصحيحة والتفسير</p>
+        <div id="mistakes-list"></div>
+      </div>
+
+      <!-- 6.5 الأسئلة المفضلة -->
+      <div id="view-favorites" style="display: none;" class="card" style="padding: 30px;">
+        <h3 class="section-title">الأسئلة المفضلة</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-bottom: 24px;">الأسئلة التي قمت بحفظها للمراجعة لاحقاً.</p>
+        <div id="favorites-list" class="qbank-grid"></div>
+      </div>
+
+      <!-- 7. تحليل الأداء -->
+      <div id="view-analytics" style="display: none;" class="card" style="padding: 30px;">
+        <h3 class="section-title">تحليل الأداء</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-bottom: 24px;">تطور مستواك عبر الاختبارات</p>
+        <div id="analytics-stats" class="analytics-stats-grid"></div>
+        <div id="analytics-empty" class="empty-state-box">
+          <span class="empty-state-box__icon">📈</span>
+          <div class="empty-state-box__title">لا توجد بيانات بعد</div>
+          <div class="empty-state-box__desc">أكمل أول اختبار وهنرسملك تطور مستواك هنا.</div>
+        </div>
+        <div class="analytics-chart-card" style="display:none;">
+          <h3>📊 تطور الدرجات</h3>
+          <canvas id="analytics-chart" height="120"></canvas>
+        </div>
+      </div>
+
+      <!-- 8. مراجعة الإجابات -->
+      <div id="view-review" style="display: none;" class="card" style="padding: 30px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <h3 class="section-title" style="border:none; padding:0; margin:0;">مراجعة الإجابات</h3>
+          <button class="btn btn--ghost" onclick="switchTab('view-exams', this)">→ رجوع للاختبارات</button>
+        </div>
+        <div id="review-summary"></div>
+        <div style="margin-top: 20px;" id="review-answers-container">
+          <div id="review-list"></div>
+        </div>
+        <div id="review-hidden-msg" class="empty-state-box" style="display: none; margin-top: 20px; background: #fff8e9; border-color: #f3e7c9;">
+          <span class="empty-state-box__icon">🙈</span>
+          <div class="empty-state-box__title" style="color: #92733c;">تم إخفاء الإجابات</div>
+          <div class="empty-state-box__desc" style="color: #a8884d;">لقد اخترت عدم إظهار الإجابات الصحيحة لهذا الاختبار.</div>
+        </div>
+      </div>
+
+      <!-- 9. الملف الشخصي -->
+      <div id="view-profile" style="display: none;">
+        <div class="profile-dashboard">
+          <div class="profile-panel profile-panel--user">
+            <div class="profile-avatar-wrapper">
+              <div class="profile-avatar">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+              </div>
+            </div>
+            <h2 class="profile-name">أحمد محمد</h2>
+            <p class="profile-role">طالب - الصف الثاني الثانوي</p>
+            <div class="profile-progress-ring">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" />
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#C49A55" stroke-width="10" stroke-dasharray="326.7" stroke-dashoffset="326.7" stroke-linecap="round" transform="rotate(-90 60 60)" id="profile-progress-circle" />
+              </svg>
+              <div class="profile-progress-ring__text" id="profile-progress-text">0%</div>
+            </div>
+            <div class="profile-progress-label">نسبة إنجاز المنهج</div>
+          </div>
+          <div class="profile-panel profile-panel--stats">
+            <h3 class="profile-panel__title">إحصائياتك</h3>
+            <div class="profile-stats-grid">
+              <div class="profile-stat-box">
+                <div class="profile-stat-box__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg></div>
+                <div class="profile-stat-box__data"><strong id="profile-lessons-done">0</strong><span>أسئلة محلولة</span></div>
+              </div>
+              <div class="profile-stat-box">
+                <div class="profile-stat-box__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg></div>
+                <div class="profile-stat-box__data"><strong id="profile-exams-done">0</strong><span>اختبار مكتمل</span></div>
+              </div>
+              <div class="profile-stat-box">
+                <div class="profile-stat-box__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg></div>
+                <div class="profile-stat-box__data"><strong id="profile-avg-score">0%</strong><span>متوسط الدرجات</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="profile-panel profile-panel--tasks">
+            <div class="tasks-header">
+              <h3 class="profile-panel__title" style="border: none; margin-bottom: 0; padding-bottom: 0;">مهام اليوم</h3>
+              <span class="tasks-counter" id="tasks-counter">0 / 0</span>
+            </div>
+            <div class="tasks-progress-bar"><div class="tasks-progress-bar__fill" id="tasks-progress-fill" style="width: 0%;"></div></div>
+            <form class="add-task-form" id="add-task-form" onsubmit="addDailyTask(event)">
+              <input type="text" id="new-task-input" placeholder="أضف مهمة جديدة..." required maxlength="60" />
+              <button type="submit" title="إضافة"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg></button>
+            </form>
+            <div class="profile-tasks-list" id="daily-tasks-list"></div>
+            <div class="profile-quote">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C49A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" /><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" /></svg>
+              <p>"التاريخ ليس مجرد ماضٍ، بل هو بوصلة للمستقبل"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- مودال تأكيد التسليم -->
+  <div id="exam-submit-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-box__header"><h3>تأكيد التسليم</h3><button class="modal-box__close" onclick="closeSubmitExamModal()">✕</button></div>
+      <div class="modal-box__body" style="text-align:center;">
+        <div style="font-size:42px; margin-bottom:12px;">📝</div>
+        <p style="font-size:15px; color:var(--text); line-height:1.7;">هل أنت متأكد من تسليم الاختبار؟<br><span style="font-size:13px; color:var(--muted);">لن تتمكن من تعديل إجاباتك بعد التسليم.</span></p>
+      </div>
+      <div class="modal-box__footer">
+        <button class="btn btn--ghost" onclick="closeSubmitExamModal()">إلغاء</button>
+        <button class="btn btn--gold" onclick="doSubmitExam()">تأكيد التسليم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- السكريبتات -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/structure.js"></script>
+</body>
+</html>

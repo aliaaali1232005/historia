@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HISTORIA | اكتشف الماضي</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ---- ستايل صفحة الهبوط ---- */
+    body { margin: 0; padding: 0; overflow-x: hidden; }
+
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      background: url('assets/images/hero-history.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(270deg, rgba(23, 43, 58, 0.95) 0%, rgba(23, 43, 58, 0.4) 100%);
+      z-index: 0;
+    }
+
+    .landing-nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .landing-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    .landing-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .landing-links a {
+      color: #CDD3D7;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .landing-links a:hover { color: var(--gold); }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 48px;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(196, 154, 85, 0.15);
+      color: var(--gold);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      width: max-content;
+    }
+
+    .hero-title {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: #EDE7DA;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+
+    .hero-btns { display: flex; gap: 16px; }
+
+    .btn-outline {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      background: rgba(23, 43, 58, 0.5);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-outline:hover { background: rgba(23, 43, 58, 0.8); }
+
+    .features-section {
+      padding: 80px 48px;
+      background-color: var(--ivory);
+      text-align: center;
+    }
+    .features-section h2 { font-size: 36px; color: var(--navy); margin-bottom: 12px; }
+    .features-section p.subtitle { color: var(--muted); margin-bottom: 48px; font-size: 16px; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--white);
+      padding: 30px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-5px); }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: rgba(196, 154, 85, 0.1);
+      color: var(--gold);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 20px;
+    }
+
+    .feature-card h3 { font-size: 18px; color: var(--navy); margin-bottom: 10px; }
+    .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    @media (max-width: 1024px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .landing-nav { flex-direction: column; gap: 16px; padding: 16px; }
+      .hero-content { padding: 0 20px; text-align: center; align-items: center; }
+      .hero-title { font-size: 36px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .features-section { padding: 40px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero-section">
+    <nav class="landing-nav">
+      <div class="landing-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C49A55"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 22h18" />
+          <path d="M6 18V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14" />
+          <path d="M14 22v-4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v4" />
+          <path d="M8 10h.01" />
+          <path d="M16 10h.01" />
+          <path d="M12 10h.01" />
+          <path d="M12 14h.01" />
+          <path d="M8 14h.01" />
+          <path d="M16 14h.01" />
+        </svg>
+        HISTORIA
+      </div>
+
+      <div class="landing-links">
+        <a href="#features">المميزات</a>
+        <a href="dashboard.html">لوحة الطالب</a>
+        <a href="dashboard.html?page=qbank">بنك الأسئلة</a>
+      </div>
+
+      <a href="dashboard.html" class="btn btn--gold" style="text-decoration: none;">ابدأ التعلم</a>
+    </nav>
+
+    <header class="hero-content">
+      <span class="hero-badge">منصة تدريب واختبارات</span>
+      <h1 class="hero-title">رحلتك لفهم التاريخ<br>تبدأ من هنا</h1>
+      <p class="hero-desc">اختبر مستواك، تدرب على الأسئلة، وتابع تقدمك في منصة تاريخية مصممة خصيصاً للصف الثاني الثانوي.</p>
+
+      <div class="hero-btns">
+        <a href="dashboard.html" class="btn btn--gold" style="text-decoration: none;">ابدأ التدريب الآن ←</a>
+        <a href="#features" class="btn-outline">تعرف على المميزات</a>
+      </div>
+    </header>
+  </div>
+
+  <section id="features" class="features-section">
+    <h2>أدوات متكاملة لتفوقك</h2>
+    <p class="subtitle">كل ما تحتاجه للتدريب على التاريخ في مكان واحد.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="color: var(--success); background: rgba(60,152,117,0.1);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+        </div>
+        <h3>بنك أسئلة تفاعلي</h3>
+        <p>تدرب على أسئلة متنوعة مع تصحيح فوري وشرح للإجابات.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="color: var(--terracotta); background: rgba(155,107,85,0.1);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </div>
+        <h3>امتحانات ذكية</h3>
+        <p>أنشئ امتحانات مخصصة وتابع وقتك وأداءك خطوة بخطوة.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="color: var(--error); background: rgba(216,109,99,0.1);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="20" x2="12" y2="10" />
+            <line x1="18" y1="20" x2="18" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="16" />
+          </svg>
+        </div>
+        <h3>تحليل الأداء</h3>
+        <p>تقارير دقيقة لمستواك ونقاط قوتك ونقاط تحتاج لتحسينها.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+
+</html>
