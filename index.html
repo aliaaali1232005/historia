@@ -193,7 +193,7 @@
       <div class="landing-links">
         <a href="#features">المميزات</a>
         <a href="dashboard.html">لوحة الطالب</a>
-        <a href="dashboard.html?page=qbank">بنك الأسئلة</a>
+        <a href="dashboard.html">بنك الأسئلة</a>
       </div>
 
       <a href="dashboard.html" class="btn btn--gold" style="text-decoration: none;">ابدأ التعلم</a>
@@ -252,6 +252,21 @@
     </div>
   </section>
 
+  <!-- سكريبت التحقق من الاسم -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedName = localStorage.getItem('historia_student_name');
+      if (!savedName) {
+        const linksToDashboard = document.querySelectorAll('a[href^="dashboard.html"]');
+        linksToDashboard.forEach(link => {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'dashboard.html';
+          });
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>

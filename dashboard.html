@@ -10,6 +10,8 @@
 </head>
 
 <body>
+  <!-- الخلفية السوداء (تظهر لما القائمة تفتح) -->
+  <div class="sidebar-overlay" onclick="document.getElementById('sidebar').classList.remove('open'); this.classList.remove('show');"></div>
 
   <!-- شاشة تسجيل الدخول -->
   <div id="welcome-screen" style="position: fixed; inset: 0; background: var(--navy); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px;">
@@ -78,6 +80,11 @@
     <!-- المحتوى -->
     <main class="main-content">
       <header class="topbar">
+        <!-- زرار القائمة (شغال بالكود المباشر) -->
+        <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open'); document.querySelector('.sidebar-overlay').classList.toggle('show');">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        
         <h2 id="page-title">لوحة الطالب</h2>
         <div class="user-profile">
           <div class="avatar">أ</div>
@@ -207,6 +214,17 @@
 
       <!-- 2. بنك الأسئلة -->
       <div id="view-qbank" style="display: none;">
+        
+        <!-- كارت تعليمات بنك الأسئلة -->
+        <div id="qbank-guide" class="qbank-guide-card">
+          <div class="qbank-guide-card__icon">💡</div>
+          <div class="qbank-guide-card__content">
+            <h4>دليل استخدام بنك الأسئلة</h4>
+            <p>يمكنك البحث عن أي سؤال، أو الفلترة حسب الوحدة، النوع، أو الصعوبة. اضغط على <strong>"حل السؤال"</strong> للتدريب الفوري، أو <strong>"النجمة ☆"</strong> لحفظ السؤال في المفضلة لمراجعته لاحقاً.</p>
+          </div>
+          <button class="qbank-guide-card__close" onclick="closeQBankGuide()" title="إغلاق التعليمات">✕</button>
+        </div>
+
         <div class="page-intro" style="margin-bottom: 24px;">
           <h3 class="section-title" style="border:none; padding:0; margin-bottom:4px;">بنك الأسئلة</h3>
           <p style="color: var(--muted); font-size: 14px;">اختار الوحدة ونوع السؤال ومستوى الصعوبة وابدأ التدريب.</p>

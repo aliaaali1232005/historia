@@ -71,6 +71,12 @@ function switchTab(tabId, element) {
     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
     element.classList.add('active');
   }
+
+  // إغلاق القائمة تلقائياً على الموبايل عند اختيار صفحة
+  const sidebar = document.getElementById('sidebar');
+  if (sidebar && sidebar.classList.contains('open')) {
+    sidebar.classList.remove('open');
+  }
 }
 
 // ==================== الاسم والمهام ====================
@@ -109,6 +115,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (welcomeScreen) welcomeScreen.style.display = 'flex';
   }
 });
+
+// ==================== إغلاق التعليمات ====================
+function closeQBankGuide() {
+  const guide = document.getElementById('qbank-guide');
+  if (guide) guide.style.display = 'none';
+  localStorage.setItem('historia_qbank_guide_closed', 'true');
+}
+
+function checkQBankGuide() {
+  const isClosed = localStorage.getItem('historia_qbank_guide_closed');
+  const guide = document.getElementById('qbank-guide');
+  if (isClosed === 'true' && guide) {
+    guide.style.display = 'none';
+  }
+}
 
 // ==================== نظام المهام اليومية ====================
 const DAILY_TASKS_KEY = 'historia_daily_tasks';
@@ -216,4 +237,26 @@ switchTab = function (tabId, element) {
 document.addEventListener('DOMContentLoaded', () => {
   renderDailyTasks();
   renderDashboardTasks();
+  checkQBankGuide();
+});
+
+// ==================== التحكم في القائمة الجانبية (الموبايل) ====================
+document.addEventListener('DOMContentLoaded', () => {
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar = document.getElementById('sidebar');
+
+  if (menuToggle && sidebar) {
+    // فتح وقفل القائمة
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sidebar.classList.toggle('open');
+    });
+
+    // إغلاق القائمة عند النقر خارجها
+    document.addEventListener('click', (e) => {
+      if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+        sidebar.classList.remove('open');
+      }
+    });
+  }
 });
